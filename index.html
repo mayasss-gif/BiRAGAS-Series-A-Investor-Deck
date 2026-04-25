@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BiRAGAS — Series A Investor Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0a0e27;color:#fff;overflow:hidden;height:100vh;width:100vw}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 18% 22%, rgba(100,181,246,.08), transparent 42%),radial-gradient(circle at 82% 70%, rgba(206,147,216,.05), transparent 42%);pointer-events:none;z-index:0}
+.slide{position:absolute;top:0;left:0;width:100vw;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0;transform:scale(.95);transition:all .8s cubic-bezier(.4,0,.2,1);pointer-events:none;padding:32px 56px}
+.slide.active{opacity:1;transform:scale(1);pointer-events:all}
+.slide.prev{opacity:0;transform:translateX(-100px) scale(.9)}
+.slide>*{position:relative;z-index:1}
+.controls{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:100;flex-wrap:wrap;max-width:75vw;justify-content:center}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:all .3s}
+.dot.active{background:#cc785c;transform:scale(1.4)}
+.nav-btn{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center;transition:all .3s;z-index:100}
+.nav-btn:hover{background:rgba(255,255,255,.2)}
+.nav-btn.left{left:18px}.nav-btn.right{right:18px}
+.slide-num{position:fixed;top:18px;right:30px;font-size:.78rem;color:rgba(255,255,255,.5);z-index:100;letter-spacing:1.5px}
+.logo{position:fixed;top:18px;left:30px;font-size:.72rem;color:rgba(255,255,255,.5);z-index:100;letter-spacing:1px;font-weight:600}
+.logo-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#cc785c;margin-right:8px;vertical-align:middle}
+.audio-btn{position:fixed;top:14px;right:130px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:6px 14px;border-radius:20px;cursor:pointer;font-size:.72rem;display:flex;align-items:center;gap:6px;transition:all .3s;z-index:100;font-weight:600;letter-spacing:.5px}
+.audio-btn:hover{background:rgba(255,255,255,.2)}
+.audio-btn.active{background:rgba(204,120,92,.18);border-color:rgba(204,120,92,.55);color:#cc785c}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.slide.active .a1{animation:fadeUp .65s .1s both}.slide.active .a2{animation:fadeUp .65s .3s both}.slide.active .a3{animation:fadeUp .65s .5s both}.slide.active .a4{animation:fadeUp .65s .7s both}.slide.active .a5{animation:fadeUp .65s .9s both}
+.mt{font-size:3.2rem;font-weight:900;letter-spacing:-2px;line-height:1.05;text-align:center}
+.mt span{background:linear-gradient(135deg,#64b5f6,#ce93d8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.mt .ant{background:linear-gradient(135deg,#cc785c,#ffb74d);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:1.05rem;color:rgba(255,255,255,.72);text-align:center;margin-top:12px;font-weight:300;max-width:920px;line-height:1.5}
+h1.sm{font-size:1.85rem;font-weight:900;letter-spacing:-1.5px;line-height:1.1;text-align:center}
+h1.sm span{background:linear-gradient(135deg,#64b5f6,#ce93d8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h1.sm .ant{background:linear-gradient(135deg,#cc785c,#ffb74d);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.b{display:inline-block;padding:5px 13px;border-radius:18px;font-size:.68rem;font-weight:600;margin:3px;letter-spacing:.3px}
+.bb{background:rgba(100,181,246,.15);color:#64b5f6;border:1px solid rgba(100,181,246,.3)}
+.bg{background:rgba(129,199,132,.15);color:#81c784;border:1px solid rgba(129,199,132,.3)}
+.bp{background:rgba(206,147,216,.15);color:#ce93d8;border:1px solid rgba(206,147,216,.3)}
+.br{background:rgba(239,154,154,.15);color:#ef9a9a;border:1px solid rgba(239,154,154,.3)}
+.bo{background:rgba(255,183,77,.15);color:#ffb74d;border:1px solid rgba(255,183,77,.3)}
+.bt{background:rgba(204,120,92,.18);color:#cc785c;border:1px solid rgba(204,120,92,.4)}
+.sr{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+.si{text-align:center;min-width:88px}
+.sn{font-size:2.3rem;font-weight:900;line-height:1}
+.sn.blue{color:#64b5f6}.sn.purple{color:#ce93d8}.sn.green{color:#81c784}.sn.orange{color:#ffb74d}.sn.red{color:#ef9a9a}.sn.tan{color:#cc785c}
+.sl{font-size:.6rem;color:rgba(255,255,255,.55);margin-top:5px;text-transform:uppercase;letter-spacing:1.3px}
+.cg{display:grid;gap:11px;max-width:1240px;width:100%}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.c{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:14px;backdrop-filter:blur(10px)}
+.c h3{font-size:.85rem;margin-bottom:5px;font-weight:700}
+.c p{font-size:.7rem;color:rgba(255,255,255,.72);line-height:1.45}
+.c ul{list-style:none;padding:0;margin:0}
+.c ul li{font-size:.68rem;color:rgba(255,255,255,.72);line-height:1.55;padding-left:13px;position:relative}
+.c ul li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.35)}
+.cb{border-color:rgba(100,181,246,.3);background:rgba(100,181,246,.05)}
+.cg2{border-color:rgba(129,199,132,.3);background:rgba(129,199,132,.05)}
+.cp{border-color:rgba(206,147,216,.3);background:rgba(206,147,216,.05)}
+.cr{border-color:rgba(239,154,154,.3);background:rgba(239,154,154,.05)}
+.co{border-color:rgba(255,183,77,.3);background:rgba(255,183,77,.05)}
+.ct{border-color:rgba(204,120,92,.3);background:rgba(204,120,92,.06)}
+table{width:100%;border-collapse:collapse;font-size:.68rem;max-width:1200px}
+th{text-align:left;padding:7px 10px;color:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.1);font-weight:600;font-size:.58rem;text-transform:uppercase;letter-spacing:1.1px;background:rgba(255,255,255,.02)}
+td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.82);vertical-align:top;line-height:1.45}
+tr:hover td{background:rgba(255,255,255,.03)}
+.lanes{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:1240px;margin-top:14px}
+.lane{background:rgba(255,255,255,.05);border-radius:9px;padding:10px 7px;text-align:center;border-top:3px solid #64b5f6}
+.lane:nth-child(1),.lane:nth-child(2){border-color:#9dc3e6}
+.lane:nth-child(3),.lane:nth-child(4){border-color:#5b9bd5}
+.lane:nth-child(5),.lane:nth-child(6){border-color:#2e74b5}
+.lane:nth-child(7){border-color:#cc785c;background:rgba(204,120,92,.08)}
+.lane-tag{font-size:.58rem;color:#64b5f6;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lane h3{font-size:.74rem;margin:5px 0;color:#fff;font-weight:700}
+.lane p{font-size:.6rem;color:rgba(255,255,255,.65);line-height:1.35}
+.pyramid{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}
+.ptier{padding:13px 22px;border-radius:9px;text-align:center;display:flex;align-items:center;gap:14px}
+.ptier:nth-child(1){width:92%;background:rgba(157,195,230,.12);border:1px solid rgba(157,195,230,.35)}
+.ptier:nth-child(2){width:76%;background:rgba(91,155,213,.15);border:1px solid rgba(91,155,213,.4)}
+.ptier:nth-child(3){width:60%;background:rgba(46,116,181,.22);border:1px solid rgba(46,116,181,.5)}
+.ptier:nth-child(4){width:44%;background:rgba(31,78,120,.6);border:1px solid #64b5f6;box-shadow:0 0 22px rgba(100,181,246,.3)}
+.ptag{font-weight:900;font-size:.95rem;color:#64b5f6;min-width:55px}
+.pname{font-weight:800;font-size:.88rem;color:#fff}
+.pdet{font-size:.64rem;color:rgba(255,255,255,.7);flex:1;text-align:left}
+.tierbar{display:flex;width:100%;max-width:1080px;height:88px;border-radius:14px;overflow:hidden;margin:14px auto}
+.tier-h{flex:45;background:linear-gradient(135deg,#5b9bd5,#7ba8d4);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:9px;gap:3px}
+.tier-s{flex:40;background:linear-gradient(135deg,#2e74b5,#3d89cc);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:9px;gap:3px}
+.tier-o{flex:15;background:linear-gradient(135deg,#1f4e78,#2d5e88);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:9px;gap:3px}
+.tier-name{font-size:.82rem;font-weight:800}.tier-role{font-size:.58rem;opacity:.85;text-align:center}.tier-share{font-size:1.25rem;font-weight:900}
+.bar-row{display:flex;align-items:center;gap:11px;margin-bottom:7px;font-size:.74rem}
+.bar-label{flex:0 0 200px;color:rgba(255,255,255,.85);font-weight:600}
+.bar-track{flex:1;height:22px;background:rgba(255,255,255,.04);border-radius:6px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:9px;font-size:.66rem;color:#fff;font-weight:600;white-space:nowrap}
+.tokens{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:1080px;margin-top:13px}
+.tok{background:rgba(100,181,246,.1);border:1px solid rgba(100,181,246,.3);border-radius:11px;padding:12px 8px;text-align:center}
+.tok-n{font-size:.74rem;font-weight:700;color:#64b5f6}.tok-k{font-size:1.4rem;font-weight:900;color:#fff;margin:3px 0}.tok-p{font-size:.6rem;color:rgba(255,255,255,.55);letter-spacing:1px;text-transform:uppercase}
+.contact{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 26px;margin-top:14px;max-width:680px;width:100%}
+.contact h2{font-size:1.4rem;font-weight:900;color:#64b5f6;margin-bottom:4px}
+.contact .role{font-size:.85rem;color:rgba(255,255,255,.7);margin-bottom:10px}
+.contact .hair{width:50px;height:2px;background:#cc785c;margin-bottom:12px}
+.contact-row{display:flex;gap:11px;margin:6px 0;font-size:.85rem;color:#fff}
+.contact-row span:first-child{color:#cc785c;width:22px}
+.fn{font-size:.66rem;color:rgba(255,255,255,.4);text-align:center;margin-top:9px;max-width:1100px}
+.chart-img{max-width:100%;max-height:62vh;width:auto;background:#fff;border-radius:10px;box-shadow:0 16px 50px rgba(0,0,0,.5);margin:8px auto}
+.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:1240px;width:100%;margin-top:10px}
+.tm{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 12px;border-left:3px solid #64b5f6}
+.tm-name{font-size:.82rem;font-weight:700;color:#fff}
+.tm-role{font-size:.66rem;color:#cc785c;font-weight:600;margin-top:1px}
+.tm-bg{font-size:.62rem;color:rgba(255,255,255,.65);margin-top:3px;line-height:1.4}
+@media(max-width:900px){.mt{font-size:1.9rem}.cg.g2,.cg.g3,.cg.g4,.cg.g5,.cg.g6{grid-template-columns:1fr}.lanes,.tokens,.team-grid{grid-template-columns:repeat(2,1fr)}.slide{padding:24px}}
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- SLIDE 1 — COVER -->
+<div class="slide active" id="s0">
+<div class="a1"><span class="b bt">Ayass Bioscience LLC</span><span class="b bp">Frisco · Texas</span><span class="b bb">Series A · Confidential</span></div>
+<h1 class="mt a2" style="font-size:5rem;margin-top:10px">BiRAGAS</h1>
+<p class="a3" style="font-size:1.25rem;color:#cc785c;font-weight:500;margin-top:6px">Autonomous Biomarker-Discovery &amp; Causal-Inference Platform</p>
+<p class="sub a3">Production-ready, dual-mode agentic AI bioinformatics platform — running on Claude via Amazon Bedrock — for drug target discovery, patient stratification, and early disease detection.</p>
+<div class="a4" style="margin-top:20px"><span class="b bg" style="font-size:1rem;padding:10px 24px"><strong>$20,000,000 Series A</strong></span></div>
+<div class="sr a5" style="margin-top:18px">
+<div class="si"><div class="sn blue">$1.465M</div><div class="sl">Validation in flight</div></div>
+<div class="si"><div class="sn purple">11</div><div class="sl">PI collaborators</div></div>
+<div class="si"><div class="sn green">~3,300</div><div class="sl">Validation units</div></div>
+<div class="si"><div class="sn orange">60+</div><div class="sl">Disease contexts</div></div>
+<div class="si"><div class="sn tan">8.6M</div><div class="sl">Bio-RAG vectors</div></div>
+</div>
+<p class="a5" style="font-size:.78rem;color:rgba(255,255,255,.5);margin-top:18px">Dr. Mohamad Ammar Ayass, MD, FCCP — Founder &amp; CEO &nbsp;·&nbsp; mayass@ayassbioscience.com &nbsp;·&nbsp; April 2026</p>
+</div>
+
+<!-- SLIDE 2 — EXECUTIVE SUMMARY -->
+<div class="slide" id="s1">
+<h1 class="sm a1">Executive <span>Summary</span></h1>
+<p class="sub a2">A $20M Series A to scale the only platform we know of that operationalizes a four-tier causal evidence hierarchy for drug discovery.</p>
+<div class="cg g3 a3" style="margin-top:18px">
+<div class="c cb"><h3 style="color:#64b5f6">PLATFORM</h3><p style="margin-top:5px">Live, production, dual-mode portal · 16 LangGraph agents · 23 causality modules · Bio-RAG with 8.6M vectors · sub-1-minute disease analysis · 60+ validated diseases.</p></div>
+<div class="c cp"><h3 style="color:#ce93d8">CLAUDE-NATIVE</h3><p style="margin-top:5px">Already running Claude Haiku 4.5 + Sonnet 4.6 + Opus 4.7 on Amazon Bedrock with a documented ≈ 40% cost reduction architecture.</p></div>
+<div class="c cg2"><h3 style="color:#81c784">VALIDATED</h3><p style="margin-top:5px">$1.465M committed across 3 tranches · 11 principal investigators · 11 institutions · ~3,300 validation units across 5 modalities.</p></div>
+</div>
+<div class="cg g3 a4" style="margin-top:11px">
+<div class="c ct"><h3 style="color:#cc785c">MARKET</h3><p style="margin-top:5px">Combined SAM ≈ $45B by 2030 across 7 verticals (biomarker discovery, precision medicine, AI drug discovery, +4 more). Y5 SOM target $200M ARR.</p></div>
+<div class="c co"><h3 style="color:#ffb74d">PATH</h3><p style="margin-top:5px">5-year plan to $200M ARR · 73% gross margin · EBITDA breakeven Year 4 · Series B contemplated Y3 at $400–600M.</p></div>
+<div class="c cr"><h3 style="color:#ef9a9a">EXIT</h3><p style="margin-top:5px">Comparables: Recursion ($8B mcap), Tempus ($8B), Schrödinger ($3B). Strategic acquirer universe spans AI / pharma / instruments / dx / Asian bio.</p></div>
+</div>
+</div>
+
+<!-- SLIDE 3 — THE PROBLEM -->
+<div class="slide" id="s2">
+<h1 class="sm a1">The <span>$2.6B Problem</span></h1>
+<p class="sub a2">Pharmaceutical R&amp;D is the most expensive failure-prone industry in the world.</p>
+<div class="cg g3 a3" style="margin-top:18px">
+<div class="c cr"><h3 style="color:#ef9a9a">$2.6B per drug</h3><p style="margin-top:5px">Average all-in cost of bringing a new drug to market — over 12–15 years. The ledger is dominated by failures, not successes.</p></div>
+<div class="c cr"><h3 style="color:#ef9a9a">≈ 50% Phase II attrition</h3><p style="margin-top:5px">A single Phase II failure costs $300–500M sunk. Industry-wide, dozens of these failures every year.</p></div>
+<div class="c cr"><h3 style="color:#ef9a9a">~50% Wrong target</h3><p style="margin-top:5px">Approximately half of failures trace to one root cause — pursuing a target that's correlated with disease but doesn't actually drive it.</p></div>
+</div>
+<div class="c a4 cg2" style="max-width:980px;margin-top:18px;text-align:center">
+<h3 style="color:#81c784">Nelson et al. (Nat Genet 2015) showed it cleanly:</h3>
+<p style="font-size:.92rem;color:#fff;margin-top:6px;font-weight:600">Genetically supported targets have ~2× the Phase II success rate of non-supported targets.</p>
+<p style="font-size:.74rem;color:rgba(255,255,255,.6);margin-top:5px">The economic gap between "associated" and "causal" is where Series-A capital is best deployed.</p>
+</div>
+</div>
+
+<!-- SLIDE 4 — WHY NOW -->
+<div class="slide" id="s3">
+<h1 class="sm a1">Why <span>Now</span></h1>
+<p class="sub a2">Five forces aligning in 2026 that did not align in any prior cycle.</p>
+<div class="cg g2 a3" style="margin-top:18px">
+<div class="c cb"><h3 style="color:#64b5f6">Foundation-Model AI Has Matured</h3><p style="margin-top:5px">Production-grade LLM tool-use, agentic orchestration (LangGraph), and prompt caching are operational realities — not research projects.</p></div>
+<div class="c cp"><h3 style="color:#ce93d8">Causal-Inference Methods Mature</h3><p style="margin-top:5px">Mendelian Randomization, Pearl do-calculus, eQTL colocalization — now reproducible computational protocols, not bespoke research.</p></div>
+<div class="c cg2"><h3 style="color:#81c784">Multi-Omics Data is Standardized</h3><p style="margin-top:5px">GTEx, DepMap, GEO, ENCODE — all support API-driven access at scale. The substrate for causal inference is finally available.</p></div>
+<div class="c co"><h3 style="color:#ffb74d">Pharma Pressure is Acute</h3><p style="margin-top:5px">Patent cliffs, biosimilars, IRA pricing, &gt;50% Phase II attrition — capital is being redirected toward better target selection at the front of the funnel.</p></div>
+</div>
+<div class="c a4 ct" style="max-width:1100px;margin-top:11px;text-align:center">
+<h3 style="color:#cc785c">Regulators are signaling openness</h3>
+<p style="font-size:.78rem;color:rgba(255,255,255,.85);margin-top:5px">FDA's CDER and CBER have issued guidance accommodating AI / ML in IND-enabling submissions when accompanied by validation and explainability — exactly the standard BiRAGAS already meets.</p>
+</div>
+</div>
+
+<!-- SLIDE 5 — THE BIRAGAS SOLUTION -->
+<div class="slide" id="s4">
+<h1 class="sm a1">The BiRAGAS <span>Solution</span></h1>
+<p class="sub a2">A four-tier causal evidence hierarchy + six-stream weighted scoring + seven-category hallucination shield — the only commercial platform we know of that operationalizes this end-to-end.</p>
+<div class="cg g3 a3" style="margin-top:18px">
+<div class="c cb"><h3 style="color:#64b5f6">4-Tier Causal Hierarchy</h3><p style="margin-top:5px">Observational → Temporal (Granger) → Genetic (5-method MR + eQTL) → Interventional (Pearl + in-silico CRISPR). Convergent only after all four tiers.</p></div>
+<div class="c cp"><h3 style="color:#ce93d8">6-Stream Weighted Scoring</h3><p style="margin-top:5px">Genetic 0.30 · Perturbation 0.25 · Temporal 0.20 · Network 0.15 · Expression 0.05 · Immuno 0.05. Down-weights signals prone to over-interpretation.</p></div>
+<div class="c cr"><h3 style="color:#ef9a9a">7-Category Hallucination Shield</h3><p style="margin-top:5px">Causal language · edge fabrication · effect inflation · confounder blindness · mechanism fabrication · statistical hallucination · aggregation fallacy.</p></div>
+</div>
+<div class="c a4 cg2" style="max-width:1100px;margin-top:14px;text-align:center">
+<h3 style="color:#81c784">Net Output</h3>
+<p style="font-size:.85rem;color:#fff;margin-top:5px">Patient Specificity Index — per-individual causal DAGs · Tier-1 / Tier-2 / Tier-3 Causal Confidence Scoring on druggable target lists · positioned upstream of IND-enabling decisions.</p>
+</div>
+</div>
+
+<!-- SLIDE 6 — THREE IMPACT PILLARS -->
+<div class="slide" id="s5">
+<h1 class="sm a1">Three <span>Impact Pillars</span></h1>
+<p class="sub a2">One platform · three commercially distinct products · same engine.</p>
+<div class="cg g3 a3" style="margin-top:18px">
+<div class="c cb"><h3 style="color:#64b5f6;font-size:.95rem">🎯 DRUG TARGET DISCOVERY</h3><p style="margin-top:5px"><strong>Output:</strong> Tier-1 / Tier-2 ranked druggable drivers with MR + eQTL + CRISPR evidence.</p><p style="margin-top:6px"><strong>Buyer:</strong> Pharma R&amp;D · biotech.</p><p style="margin-top:4px"><strong>Model:</strong> Per-program license + success milestones.</p></div>
+<div class="c cp"><h3 style="color:#ce93d8;font-size:.95rem">👤 PATIENT STRATIFICATION</h3><p style="margin-top:5px"><strong>Output:</strong> Patient Specificity Index — per-individual causal DAGs.</p><p style="margin-top:6px"><strong>Buyer:</strong> Clinical CROs · diagnostic labs · pharma trials.</p><p style="margin-top:4px"><strong>Model:</strong> Per-patient subscription + clinical-trial enrichment fees.</p></div>
+<div class="c ct"><h3 style="color:#cc785c;font-size:.95rem">🔬 EARLY DISEASE DETECTION</h3><p style="margin-top:5px"><strong>Output:</strong> Causal biomarker discovery across plasma, urine, tissue.</p><p style="margin-top:6px"><strong>Buyer:</strong> Diagnostic developers · screening programs · hospital systems.</p><p style="margin-top:4px"><strong>Model:</strong> Platform license + per-test royalty.</p></div>
+</div>
+</div>
+
+<!-- SLIDE 7 — DUAL MODE PORTAL -->
+<div class="slide" id="s6">
+<h1 class="sm a1">Dual-Mode <span>Portal</span></h1>
+<p class="sub a2">One OTP-authenticated web portal · two operating modes.</p>
+<div class="cg g2 a3" style="margin-top:18px;max-width:1200px">
+<div class="c cb"><h3 style="color:#64b5f6">Supervisor-Agent Mode</h3><p style="font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px">Natural Language</p><p>Type a query — <em>"Run DEG, gene prioritization, pathway enrichment, deconvolution for Lupus."</em></p><p style="margin-top:8px">The Supervisor Agent picks modules, builds a dependency-aware plan, runs everything live with pipeline visualization, and returns a 4-pass publication-ready PDF with DOI-backed citations.</p><p style="margin-top:8px;color:#64b5f6;font-weight:600">Routing overhead ≈ 8 seconds.</p></div>
+<div class="c cp"><h3 style="color:#ce93d8">Guided-Workflow Mode</h3><p style="font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px">Granular Bioinformatician Control</p><p>Pick a specific module, see an interactive Study-Design map, upload counts and metadata, optionally attach reference data, execute.</p><p style="margin-top:8px">Standard runs complete in 1–2 minutes · 48–56 output files · grid / list previews · interactive visualizations · bulk zip download.</p><p style="margin-top:8px;color:#ce93d8;font-weight:600">CIBERSORTx · xCell · Bisque · autoselect.</p></div>
+</div>
+</div>
+
+<!-- SLIDE 8 — 3-LAYER ARCHITECTURE -->
+<div class="slide" id="s7">
+<h1 class="sm a1">Three-Layer <span>Architecture</span></h1>
+<p class="sub a2">Orchestration · Computation · Data &amp; Knowledge — cleanly separated, independently testable.</p>
+<table class="a3" style="margin-top:14px;max-width:1240px">
+<thead><tr><th style="width:14%">Layer</th><th style="width:18%">Role</th><th>What's Inside</th></tr></thead>
+<tbody>
+<tr><td><strong style="color:#64b5f6">Layer 1</strong><br>Orchestration</td><td>UI + agentic intelligence</td><td>Supervisor Agent (LangGraph StateGraph) · Meta Planner (5-phase) · Meta Runner with 5-class error classification · Intent Router (7 intents I_01→I_07) · 9 Eligibility Gates · 16 agents · 9 enrichment APIs · 4 literature adapters · 4-pass LLM writing · 25 publication themes · ≈ 8 s routing latency.</td></tr>
+<tr><td><strong style="color:#ce93d8">Layer 2</strong><br>Computation</td><td>Science engines · biology math</td><td>23 causality modules across 7 phases (Structural DAG → Granger → 5-method MR → eQTL → Pearl + in-silico CRISPR → Target Ranking → Cohort → Arbitration). CRISPR engines: Editing / Knockout / Combination / ACEScoring / MegaScale. Perturb-seq · Screening (MAGeCK, BAGEL2) · Targeted (nf-core/crisprseq). DEG (DESeq2 / edgeR / limma-voom). Self-Corrector + Learning Engine.</td></tr>
+<tr><td><strong style="color:#81c784">Layer 3</strong><br>Data &amp; Knowledge</td><td>Evidence retrieval backbone</td><td>RAG knowledge base — ~8.6M biological vectors · 118 integrated bioinformatics tools · pathway DBs (KEGG / Reactome / SIGNOR) · genomic DBs (GEO / GTEx / DepMap) · 13 real-time biomedical REST APIs · Qdrant with PubMed embeddings + hybrid search.</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- SLIDE 9 — LAYER 1 DEEP DIVE -->
+<div class="slide" id="s8">
+<h1 class="sm a1">Layer 1 — <span>Orchestration Deep Dive</span></h1>
+<p class="sub a2">From natural-language query to publication-ready report. ~ 8 seconds of routing overhead.</p>
+<div class="cg g3 a3" style="margin-top:14px">
+<div class="c cb"><h3 style="color:#64b5f6">Meta Planner</h3><p style="margin-top:5px">5-phase: file detection → intent routing → input satisfaction → dependency edges → confidence scoring.</p></div>
+<div class="c cb"><h3 style="color:#64b5f6">Meta Runner</h3><p style="margin-top:5px">5-class error classification with graceful cascade — partial results when modules fail rather than full session crash.</p></div>
+<div class="c cb"><h3 style="color:#64b5f6">Intent Router</h3><p style="margin-top:5px">7 causal intents I_01 → I_07: drivers, directed causality, intervention, comparative, counterfactual, evidence inspection, standard association.</p></div>
+<div class="c cb"><h3 style="color:#64b5f6">9 Eligibility Gates</h3><p style="margin-top:5px">G_01 → G_09: phenotype completeness, sample size ≥ 30, expression quality, batch confounding, MR instrument strength, graph stability.</p></div>
+<div class="c cb"><h3 style="color:#64b5f6">16 LangGraph Agents</h3><p style="margin-top:5px">DEG · Gene Prioritization · Pathway · Drug · Deconvolution · Temporal · CRISPR ×3 · GWAS_MR · SIGNOR · Causality · DAG_Builder + 4 more.</p></div>
+<div class="c cb"><h3 style="color:#64b5f6">4-Pass Writing Engine</h3><p style="margin-top:5px">Outline → Draft → Review → Revise. 6 system prompts. 25 publication themes. Token budgets tiered 8K / 10K / 15K / 20K.</p></div>
+</div>
+<p class="a4 fn">9 enrichment APIs · 4 literature adapters · DOI-backed citations · Production codebase under continuous integration · 50-entry sliding-window state.</p>
+</div>
+
+<!-- SLIDE 10 — LAYER 2 — 7 PHASE -->
+<div class="slide" id="s9">
+<h1 class="sm a1">Layer 2 — <span>7-Phase Causal Pipeline</span></h1>
+<p class="sub a2">23 modules · 7 phases · narrowing evidence funnel · ends in Claude Opus arbitration.</p>
+<div class="lanes a3">
+<div class="lane"><div class="lane-tag">Phase 1</div><h3>Structural Discovery</h3><p>DAG skeleton · feature graphs</p></div>
+<div class="lane"><div class="lane-tag">Phase 2</div><h3>Granger Temporal</h3><p>temporal ordering · time-series lag</p></div>
+<div class="lane"><div class="lane-tag">Phase 3</div><h3>Genetic Anchoring</h3><p>5-method MR · eQTL colocalization</p></div>
+<div class="lane"><div class="lane-tag">Phase 4</div><h3>Interventional</h3><p>Pearl do-calculus · in-silico CRISPR</p></div>
+<div class="lane"><div class="lane-tag">Phase 5</div><h3>Target Ranking</h3><p>Tier-1/2/3 Causal Confidence Scoring</p></div>
+<div class="lane"><div class="lane-tag">Phase 6</div><h3>Cohort Comparison</h3><p>responder vs non-responder</p></div>
+<div class="lane"><div class="lane-tag" style="color:#ffb74d">Phase 7</div><h3>Arbitrated Output</h3><p>Claude Opus 4.7 final arbitration</p></div>
+</div>
+<div class="cg g5 a4" style="margin-top:14px;max-width:1240px">
+<div class="c cb"><h3 style="color:#64b5f6;font-size:.74rem">EditingEngine</h3><p style="margin-top:4px">Per-target guide RNA design.</p></div>
+<div class="c cb"><h3 style="color:#64b5f6;font-size:.74rem">KnockoutEngine</h3><p style="margin-top:4px">Loss-of-function simulation.</p></div>
+<div class="c cb"><h3 style="color:#64b5f6;font-size:.74rem">CombinationEngine</h3><p style="margin-top:4px">Genome-scale pair / triple search.</p></div>
+<div class="c cb"><h3 style="color:#64b5f6;font-size:.74rem">ACEScoringEngine</h3><p style="margin-top:4px">ACE-style perturbation scoring.</p></div>
+<div class="c cb"><h3 style="color:#64b5f6;font-size:.74rem">MegaScaleEngine</h3><p style="margin-top:4px">Distributed combinatorial runner.</p></div>
+</div>
+</div>
+
+<!-- SLIDE 11 — LAYER 3 -->
+<div class="slide" id="s10">
+<h1 class="sm a1">Layer 3 — <span>Evidence Retrieval Backbone</span></h1>
+<p class="sub a2">Where every causal claim grounds itself · RAG-first · DOI-backed · hybrid-searchable.</p>
+<div class="cg g4 a3" style="margin-top:18px">
+<div class="c cg2" style="text-align:center"><div style="font-size:1.95rem;font-weight:900;color:#81c784">8.6M</div><p style="font-size:.62rem;color:rgba(255,255,255,.55);letter-spacing:1px;text-transform:uppercase;margin:5px 0">Bio-RAG vectors</p><p style="margin-top:4px">PubMed embeddings · pathway · variant · expression — indexed in Qdrant with hybrid search.</p></div>
+<div class="c cb" style="text-align:center"><div style="font-size:1.95rem;font-weight:900;color:#64b5f6">118</div><p style="font-size:.62rem;color:rgba(255,255,255,.55);letter-spacing:1px;text-transform:uppercase;margin:5px 0">Bioinformatics tools</p><p style="margin-top:4px">Integrated under unified job-submission API · all available to the agent graph.</p></div>
+<div class="c cp" style="text-align:center"><div style="font-size:1.95rem;font-weight:900;color:#ce93d8">13</div><p style="font-size:.62rem;color:rgba(255,255,255,.55);letter-spacing:1px;text-transform:uppercase;margin:5px 0">Real-time REST APIs</p><p style="margin-top:4px">ChEMBL · ClinicalTrials · DGIdb · Ensembl · KEGG · OpenFDA · PubChem · Reactome · STRING + literature.</p></div>
+<div class="c ct" style="text-align:center"><div style="font-size:1.95rem;font-weight:900;color:#cc785c">25</div><p style="font-size:.62rem;color:rgba(255,255,255,.55);letter-spacing:1px;text-transform:uppercase;margin:5px 0">Document themes</p><p style="margin-top:4px">Output formatted for Nature · Lancet · NEJM · corporate · functional · regulatory-aligned.</p></div>
+</div>
+</div>
+
+<!-- SLIDE 12 — 7-PHASE PIPELINE (focus) -->
+<div class="slide" id="s11">
+<h1 class="sm a1">7-Phase <span>Pipeline Flow</span></h1>
+<p class="sub a2">Each phase narrows the evidence funnel further. Only Tier-4 claims earn "convergent causal evidence."</p>
+<div class="lanes a3" style="max-width:1240px">
+<div class="lane"><div class="lane-tag">Phase 1</div><h3>Structural</h3><p>DAG · feature graphs · structure learning</p></div>
+<div class="lane"><div class="lane-tag">Phase 2</div><h3>Temporal</h3><p>Granger · lag analysis</p></div>
+<div class="lane"><div class="lane-tag">Phase 3</div><h3>Genetic</h3><p>IVW · MR-Egger · WM · WMode · MR-PRESSO + eQTL</p></div>
+<div class="lane"><div class="lane-tag">Phase 4</div><h3>Interventional</h3><p>Pearl do-calculus + in-silico CRISPR (genome scale)</p></div>
+<div class="lane"><div class="lane-tag">Phase 5</div><h3>Ranking</h3><p>Tier-1 / Tier-2 / Tier-3 Causal Confidence Scoring</p></div>
+<div class="lane"><div class="lane-tag">Phase 6</div><h3>Comparison</h3><p>responder vs non-responder · fibrotic vs non-fibrotic</p></div>
+<div class="lane"><div class="lane-tag" style="color:#ffb74d">Phase 7</div><h3>Arbitration</h3><p>Claude Opus 4.7 · regulatory-review-aligned output</p></div>
+</div>
+<div class="c a4 cg2" style="max-width:1080px;margin-top:18px;text-align:center">
+<p style="font-size:.82rem;color:#fff"><strong style="color:#81c784">From "correlated" → "temporally precedes" → "genetically anchored" → "interventionally validated."</strong> Only claims that survive all four tiers are carried into IND-enabling discussions.</p>
+</div>
+</div>
+
+<!-- SLIDE 13 — 4-TIER PYRAMID -->
+<div class="slide" id="s12">
+<h1 class="sm a1">Four-Tier <span>Causal Evidence Hierarchy</span></h1>
+<p class="sub a2">A claim earns "convergent causal evidence" <strong>only</strong> if it survives all four tiers.</p>
+<div class="pyramid a3">
+<div class="ptier"><span class="ptag">Tier 1</span><span class="pname">OBSERVATIONAL</span><span class="pdet">Differential expression · pathway enrichment · association statistics</span></div>
+<div class="ptier"><span class="ptag">Tier 2</span><span class="pname">TEMPORAL</span><span class="pdet">Granger causality · time-series lag ordering</span></div>
+<div class="ptier"><span class="ptag">Tier 3</span><span class="pname">GENETIC</span><span class="pdet">5-method MR · eQTL colocalization · GWAS anchoring</span></div>
+<div class="ptier" style="color:#fff"><span class="ptag" style="color:#fff">Tier 4</span><span class="pname">INTERVENTIONAL</span><span class="pdet">Pearl do-calculus · in-silico CRISPR — CONVERGENT CAUSAL EVIDENCE</span></div>
+</div>
+<p class="a4 fn">7-category Hallucination Shield operates across every tier. Output: Tier-1 / Tier-2 / Tier-3 Causal Confidence Scoring on every druggable driver, plus a Patient Specificity Index per individual.</p>
+</div>
+
+<!-- SLIDE 14 — 6-STREAM EVIDENCE WEIGHTING -->
+<div class="slide" id="s13">
+<h1 class="sm a1">Six-Stream <span>Evidence Weighting</span></h1>
+<p class="sub a2">How BiRAGAS scores Causal Confidence on every druggable target.</p>
+<div class="cg g2 a3" style="margin-top:14px;max-width:1100px;align-items:center">
+<div style="display:flex;justify-content:center">
+<svg width="320" height="320" viewBox="-1 -1 2 2" style="transform:rotate(-90deg)">
+<path d="M 1 0 A 1 1 0 0 1 0.309 0.951 L 0 0 Z" fill="#1f4e78"/>
+<path d="M 0.309 0.951 A 1 1 0 0 1 -0.809 0.588 L 0 0 Z" fill="#2e74b5"/>
+<path d="M -0.809 0.588 A 1 1 0 0 1 -0.809 -0.588 L 0 0 Z" fill="#5b9bd5"/>
+<path d="M -0.809 -0.588 A 1 1 0 0 1 -0.000 -1 L 0 0 Z" fill="#9dc3e6"/>
+<path d="M -0.000 -1 A 1 1 0 0 1 0.309 -0.951 L 0 0 Z" fill="#bdd7ee"/>
+<path d="M 0.309 -0.951 A 1 1 0 0 1 1 0 L 0 0 Z" fill="#cc785c"/>
+<circle cx="0" cy="0" r="0.58" fill="#0a0e27"/>
+</svg>
+</div>
+<div>
+<table>
+<thead><tr><th>Evidence Stream</th><th style="text-align:right">Weight</th></tr></thead>
+<tbody>
+<tr><td><span style="display:inline-block;width:10px;height:10px;background:#1f4e78;border-radius:2px;margin-right:8px"></span>Genetic (MR · GWAS · eQTL)</td><td style="text-align:right;color:#fff;font-weight:700">0.30</td></tr>
+<tr><td><span style="display:inline-block;width:10px;height:10px;background:#2e74b5;border-radius:2px;margin-right:8px"></span>Perturbation (CRISPR · in-silico · DepMap)</td><td style="text-align:right;color:#fff;font-weight:700">0.25</td></tr>
+<tr><td><span style="display:inline-block;width:10px;height:10px;background:#5b9bd5;border-radius:2px;margin-right:8px"></span>Temporal (Granger)</td><td style="text-align:right;color:#fff;font-weight:700">0.20</td></tr>
+<tr><td><span style="display:inline-block;width:10px;height:10px;background:#9dc3e6;border-radius:2px;margin-right:8px"></span>Network (pathway · PPI)</td><td style="text-align:right;color:#fff;font-weight:700">0.15</td></tr>
+<tr><td><span style="display:inline-block;width:10px;height:10px;background:#bdd7ee;border-radius:2px;margin-right:8px"></span>Expression (DEG)</td><td style="text-align:right;color:#fff;font-weight:700">0.05</td></tr>
+<tr><td><span style="display:inline-block;width:10px;height:10px;background:#cc785c;border-radius:2px;margin-right:8px"></span>Immuno-context</td><td style="text-align:right;color:#fff;font-weight:700">0.05</td></tr>
+</tbody>
+</table>
+<p style="font-size:.66rem;color:rgba(255,255,255,.55);margin-top:9px;line-height:1.5"><strong style="color:#64b5f6">Why this weighting?</strong> Genetic + perturbation together carry 55% — strongest causal signal. Expression and immuno-context are explicitly down-weighted to 10% combined.</p>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 15 — HALLUCINATION SHIELD -->
+<div class="slide" id="s14">
+<h1 class="sm a1">Seven-Category <span>Hallucination Shield</span></h1>
+<p class="sub a2">A defensible safety story for HCLS deployment · output structured for regulatory review.</p>
+<div class="cg g4 a3" style="margin-top:14px">
+<div class="c cr"><h3 style="color:#ef9a9a;font-size:.78rem">1. Causal Language</h3><p style="margin-top:4px">"Causes" or "drives" applied to merely-correlational findings.</p></div>
+<div class="c cr"><h3 style="color:#ef9a9a;font-size:.78rem">2. Edge Fabrication</h3><p style="margin-top:4px">Reports of non-existent gene-gene or gene-phenotype interactions.</p></div>
+<div class="c cr"><h3 style="color:#ef9a9a;font-size:.78rem">3. Effect Inflation</h3><p style="margin-top:4px">Magnitudes overstating the underlying statistical signal.</p></div>
+<div class="c cr"><h3 style="color:#ef9a9a;font-size:.78rem">4. Confounder Blindness</h3><p style="margin-top:4px">Known confounders missed by an observational analysis.</p></div>
+<div class="c cr"><h3 style="color:#ef9a9a;font-size:.78rem">5. Mechanism Fabrication</h3><p style="margin-top:4px">Invented biological mechanisms with no literature backing.</p></div>
+<div class="c cr"><h3 style="color:#ef9a9a;font-size:.78rem">6. Statistical Hallucination</h3><p style="margin-top:4px">Misinterpreted p-values, confidence intervals, or effect sizes.</p></div>
+<div class="c cr"><h3 style="color:#ef9a9a;font-size:.78rem">7. Aggregation Fallacy</h3><p style="margin-top:4px">Population-level signal mis-applied to individuals.</p></div>
+<div class="c cg2"><h3 style="color:#81c784;font-size:.78rem">✓ Outcome</h3><p style="margin-top:4px">All seven materially reduce fabrication; output structured for regulatory review.</p></div>
+</div>
+</div>
+
+<!-- SLIDE 16 — CLAUDE STACK -->
+<div class="slide" id="s15">
+<h1 class="sm a1">Claude-Stack <span>Alignment</span></h1>
+<p class="sub a2">Haiku 4.5 · Sonnet 4.6 · Opus 4.7 — already in production on Amazon Bedrock.</p>
+<div class="tierbar a3">
+<div class="tier-h"><div class="tier-name">Claude Haiku 4.5</div><div class="tier-role">routing · intent classification</div><div class="tier-share">45%</div></div>
+<div class="tier-s"><div class="tier-name">Claude Sonnet 4.6</div><div class="tier-role">4-pass publication-ready synthesis</div><div class="tier-share">40%</div></div>
+<div class="tier-o"><div class="tier-name">Claude Opus 4.7</div><div class="tier-role">evidence-hierarchy arbitration</div><div class="tier-share">15%</div></div>
+</div>
+<p class="a3 fn" style="margin-top:6px">≈ <strong style="color:#81c784">40% cost reduction</strong> vs all-Opus baseline · Synthesis prompt compressed <strong style="color:#81c784">5,700 → 1,200 tokens</strong> · <strong style="color:#81c784">Claude prompt caching</strong> on Bedrock enabled</p>
+<div class="tokens a4">
+<div class="tok"><div class="tok-n">Chat</div><div class="tok-k">8K</div><div class="tok-p">2-pass</div></div>
+<div class="tok"><div class="tok-n">Brief</div><div class="tok-k">10K</div><div class="tok-p">2-pass</div></div>
+<div class="tok"><div class="tok-n">Standard</div><div class="tok-k">15K</div><div class="tok-p">3-pass</div></div>
+<div class="tok"><div class="tok-n">Comprehensive</div><div class="tok-k">20K</div><div class="tok-p">4-pass</div></div>
+</div>
+</div>
+
+<!-- SLIDE 17 — REAL BENCHMARKS -->
+<div class="slide" id="s16">
+<h1 class="sm a1">Real <span>Workload Benchmarks</span></h1>
+<p class="sub a2">Numbers from the live platform — not marketing copy.</p>
+<div class="a3" style="width:100%;max-width:1100px;margin-top:18px">
+<div class="bar-row"><div class="bar-label">Standard Deconvolution</div><div class="bar-track"><div class="bar-fill" style="width:8%;background:linear-gradient(90deg,#1f4e78,#64b5f6)">≈ 1–2 min · 48–56 files · 15 MB</div></div></div>
+<div class="bar-row"><div class="bar-label">AML Bulk Temporal Analysis</div><div class="bar-track"><div class="bar-fill" style="width:22%;background:linear-gradient(90deg,#1f4e78,#5b9bd5)">≈ 35 min · 66 outputs · 13 MB</div></div></div>
+<div class="bar-row"><div class="bar-label">L1000 Perturbation</div><div class="bar-track"><div class="bar-fill" style="width:30%;background:linear-gradient(90deg,#2e74b5,#9dc3e6)">47 min 26 s · 773 files · 205 MB</div></div></div>
+<div class="bar-row"><div class="bar-label">DepMap Perturbation</div><div class="bar-track"><div class="bar-fill" style="width:70%;background:linear-gradient(90deg,#2e74b5,#ce93d8)">multi-stage · 173 files · 6.5 GB</div></div></div>
+<div class="bar-row"><div class="bar-label" style="color:rgba(255,255,255,.55)">Routing overhead</div><div class="bar-track"><div class="bar-fill" style="width:2%;background:#81c784">≈ 8 s</div></div></div>
+<div class="bar-row"><div class="bar-label" style="color:rgba(255,255,255,.55)">End-to-end session</div><div class="bar-track"><div class="bar-fill" style="width:95%;background:linear-gradient(90deg,#ce93d8,#ffb74d)">2 – 24 h · Layer-2 computation-driven</div></div></div>
+</div>
+</div>
+
+<!-- SLIDE 18 — MARKET SIZING -->
+<div class="slide" id="s17">
+<h1 class="sm a1">Market Sizing — <span>Seven Verticals</span></h1>
+<p class="sub a2">Combined SAM ≈ $45B by 2030. SOM target $200M ARR by Y5 = ~0.5% of SAM.</p>
+<img class="chart-img a3" src="charts/01_market_sizing.png" alt="Market Sizing Chart">
+<table class="a4" style="margin-top:8px;max-width:1240px">
+<thead><tr><th>Vertical</th><th>2024</th><th>2030</th><th>CAGR</th><th>BiRAGAS SAM</th></tr></thead>
+<tbody>
+<tr><td>Biomarker Discovery</td><td>$54B</td><td>$78B</td><td>~13%</td><td>~$8B</td></tr>
+<tr><td>Precision Medicine</td><td>$95B</td><td>$185B</td><td>~12%</td><td>~$12B</td></tr>
+<tr><td>Clinical Diagnostics</td><td>$80B</td><td>$98B</td><td>~5%</td><td>~$6B</td></tr>
+<tr><td>AI Drug Discovery</td><td>$2.4B</td><td>$11B</td><td>~28%</td><td>~$5B</td></tr>
+<tr><td>Multi-Omics Analysis</td><td>$3.0B</td><td>$11B</td><td>~20%</td><td>~$4B</td></tr>
+<tr><td>Regulatory Services</td><td>$15B</td><td>$26B</td><td>~9%</td><td>~$2B</td></tr>
+<tr><td>Pharmaceutical R&amp;D IT</td><td>$30B</td><td>$47B</td><td>~9%</td><td>~$8B</td></tr>
+<tr style="background:rgba(204,120,92,.08)"><td><strong style="color:#cc785c">TOTAL · 7 verticals</strong></td><td><strong>$279B</strong></td><td><strong>$456B</strong></td><td><strong>~10% blended</strong></td><td><strong>~$45B</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- SLIDE 19 — MARKET DRILLDOWN -->
+<div class="slide" id="s18">
+<h1 class="sm a1">Market <span>Drilldown</span></h1>
+<p class="sub a2">Three highest-velocity verticals — where BiRAGAS's wedge is sharpest.</p>
+<div class="cg g3 a3" style="margin-top:18px">
+<div class="c cb"><h3 style="color:#64b5f6">Biomarker Discovery — $54B → $78B (13% CAGR)</h3><p style="margin-top:5px">Companion diagnostics · pharmacodynamic biomarkers · clinical-trial enrichment · early disease detection. BiRAGAS plays in causal biomarker discovery — the four-tier hierarchy validates that a candidate <strong>actually drives or precedes</strong> the disease state.</p><p style="margin-top:6px;color:rgba(255,255,255,.55);font-size:.65rem">Buyers: pharma R&amp;D · clinical CROs · Foundation Medicine · Tempus · Guardant · Natera.</p></div>
+<div class="c cp"><h3 style="color:#ce93d8">AI Drug Discovery — $2.4B → $11B (28% CAGR)</h3><p style="margin-top:5px">Fastest-growing of the seven. Consolidating around image-based (Recursion), ML cell-painting (Insitro), knowledge graphs (BenevolentAI), physics-based (Schrödinger). BiRAGAS's thesis: <strong>causal-inference-first, not correlation-first.</strong></p><p style="margin-top:6px;color:rgba(255,255,255,.55);font-size:.65rem">That distinction is increasingly the question pharma diligence asks about.</p></div>
+<div class="c cg2"><h3 style="color:#81c784">Multi-Omics Analysis — $3B → $11B (20% CAGR)</h3><p style="margin-top:5px">Integrated multi-omic causal inference is BiRAGAS's technical foundation. The platform harmonizes heterogeneous data and outputs <strong>validated causal driver lists — not correlation matrices.</strong></p><p style="margin-top:6px;color:rgba(255,255,255,.55);font-size:.65rem">High-value subset of the broader $11B 2030 market.</p></div>
+</div>
+</div>
+
+<!-- SLIDE 20 — COMPETITIVE LANDSCAPE -->
+<div class="slide" id="s19">
+<h1 class="sm a1">Competitive <span>Landscape</span></h1>
+<p class="sub a2">BiRAGAS differentiation row-by-row.</p>
+<table class="a3" style="margin-top:14px;max-width:1240px;font-size:.66rem">
+<thead><tr><th>Competitor</th><th>Approach</th><th>BiRAGAS Differentiation</th></tr></thead>
+<tbody>
+<tr><td><strong>Recursion (RXRX, ~$8B mcap)</strong></td><td>High-throughput cell imaging + ML</td><td>Image correlation only · no causal layer · no patient-level DAGs</td></tr>
+<tr><td><strong>Insitro</strong></td><td>ML on cell painting</td><td>Population-level only · no MR or do-calculus interventional layer</td></tr>
+<tr><td><strong>BenevolentAI</strong></td><td>Knowledge graphs + literature</td><td>Partial causal claims · no in-silico CRISPR · weaker hallucination control</td></tr>
+<tr><td><strong>Schrödinger (~$3B)</strong></td><td>Physics-based + ML drug discovery</td><td>Different problem (lead optimization) · doesn't address target validation</td></tr>
+<tr><td><strong>NVIDIA BioNeMo / NIM</strong></td><td>Foundation models for biology + GPU stack</td><td>Infra layer · BiRAGAS sits on top</td></tr>
+<tr><td><strong>Domino Data Lab</strong></td><td>Enterprise MLOps for pharma</td><td>Horizontal MLOps · complementary, not competitive</td></tr>
+<tr><td><strong>Tempus Labs (~$8B)</strong></td><td>Genomics + clinical AI for oncology</td><td>Oncology-only · population-level · BiRAGAS extends across verticals + per-individual DAGs</td></tr>
+<tr><td><strong>Owkin</strong></td><td>Federated learning for healthcare</td><td>Privacy-first different architecture · complementary</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- SLIDE 21 — DEFENSIBLE MOAT -->
+<div class="slide" id="s20">
+<h1 class="sm a1">BiRAGAS <span>Defensible Moat</span></h1>
+<p class="sub a2">Six pillars · technical and structural.</p>
+<div class="cg g3 a3" style="margin-top:18px">
+<div class="c cb"><h3 style="color:#64b5f6">TECHNICAL</h3><p style="margin-top:5px">4-tier hierarchy + 6-stream weighting + 7-category hallucination shield is, to our knowledge, unique in commercial AI biomedical platforms.</p></div>
+<div class="c cp"><h3 style="color:#ce93d8">ARCHITECTURAL</h3><p style="margin-top:5px">Live production Claude / Bedrock with documented tiered-model cost architecture (~40% reduction vs all-Opus). Switching cost to replicate is non-trivial.</p></div>
+<div class="c cg2"><h3 style="color:#81c784">DATA</h3><p style="margin-top:5px">Bio-RAG with 8.6M biological vectors + 118 integrated tools is an embedded asset that would take years to replicate.</p></div>
+<div class="c co"><h3 style="color:#ffb74d">VALIDATION</h3><p style="margin-top:5px">$1.465M committed across 11 PIs / 11 institutions / ~3,300 validation units — independent, peer-review-credible scientific endorsement.</p></div>
+<div class="c cr"><h3 style="color:#ef9a9a">REGULATORY</h3><p style="margin-top:5px">Output structured for FDA review workflows from day one · competitor platforms are retrofitting this capability.</p></div>
+<div class="c ct"><h3 style="color:#cc785c">INTELLECTUAL PROPERTY</h3><p style="margin-top:5px">Patent applications filed / in preparation on the four-tier hierarchy, the hallucination shield, and the Patient Specificity Index methodology.</p></div>
+</div>
+</div>
+
+<!-- SLIDE 22 — BUSINESS MODEL -->
+<div class="slide" id="s21">
+<h1 class="sm a1">Business Model · <span>5 Revenue Streams</span></h1>
+<p class="sub a2">Layered, diversified, high-margin · subscription-led mix at scale.</p>
+<table class="a3" style="margin-top:14px;max-width:1240px;font-size:.7rem">
+<thead><tr><th>#</th><th>Revenue Stream</th><th>Pricing Model</th><th>Target Customer</th><th>Y5 Mix</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong style="color:#64b5f6">Enterprise Platform Subscription</strong></td><td>$500K–2M / yr / customer</td><td>Top-50 pharma · large biotech · large CROs</td><td><strong>45%</strong></td></tr>
+<tr><td>2</td><td><strong style="color:#5b9bd5">Per-Project Causal Analysis (CRO)</strong></td><td>$100K–500K / analysis</td><td>Mid-tier biotech · academic centers</td><td>20%</td></tr>
+<tr><td>3</td><td><strong style="color:#ce93d8">API / Per-Analysis Licensing</strong></td><td>$0.50–5 / call · volume-tiered</td><td>AI platforms · EHR vendors · decision-support tools</td><td>12%</td></tr>
+<tr><td>4</td><td><strong style="color:#cc785c">White-Label / OEM Deployment</strong></td><td>$1–5M annual + per-seat</td><td>Anthropic · Hugging Face · pharma in-house</td><td>13%</td></tr>
+<tr><td>5</td><td><strong style="color:#81c784">Strategic Co-Development</strong></td><td>$5M upfront + $30M milestones + 5–10% royalty</td><td>Top-20 pharma R&amp;D</td><td>10%</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- SLIDE 23 — UNIT ECONOMICS -->
+<div class="slide" id="s22">
+<h1 class="sm a1">Unit <span>Economics</span></h1>
+<p class="sub a2">Steady state · Year 3+ · cohort metrics.</p>
+<table class="a3" style="margin-top:14px;max-width:1240px;font-size:.78rem">
+<thead><tr><th>Metric</th><th>Subscription</th><th>Per-Project</th><th>API</th><th>OEM</th></tr></thead>
+<tbody>
+<tr><td><strong>Average annual revenue per customer</strong></td><td>$1.0M</td><td>$300K</td><td>$120K</td><td>$3.0M</td></tr>
+<tr><td><strong>Gross margin</strong></td><td><strong style="color:#81c784">82%</strong></td><td>65%</td><td><strong style="color:#81c784">92%</strong></td><td>78%</td></tr>
+<tr><td><strong>Customer Acquisition Cost (CAC)</strong></td><td>$120K</td><td>$60K</td><td>$25K</td><td>$400K</td></tr>
+<tr><td><strong>Sales cycle</strong></td><td>6–9 mo</td><td>3–4 mo</td><td>2 mo</td><td>12–18 mo</td></tr>
+<tr><td><strong>Net Revenue Retention (NRR)</strong></td><td>115%</td><td>—</td><td>108%</td><td>120%</td></tr>
+<tr><td><strong>LTV : CAC</strong></td><td><strong style="color:#cc785c">8.2×</strong></td><td>3.5×</td><td><strong style="color:#cc785c">11×</strong></td><td>6×</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- SLIDE 24 — GO-TO-MARKET -->
+<div class="slide" id="s23">
+<h1 class="sm a1">Go-to-Market <span>Phasing</span></h1>
+<p class="sub a2">5 phases · pre-Series A through 2030.</p>
+<table class="a3" style="margin-top:14px;max-width:1240px;font-size:.74rem">
+<thead><tr><th>Phase</th><th>Window</th><th>Focus</th><th>ARR Goal</th></tr></thead>
+<tbody>
+<tr><td><strong style="color:#9dc3e6">Phase 0 — Validation</strong></td><td>Pre-A → Q3 2026</td><td>Lock down 11-PI external validation; first 5 paid pilots</td><td>$1.5M</td></tr>
+<tr><td><strong style="color:#5b9bd5">Phase 1 — Beachhead</strong></td><td>Q4 2026 → Q2 2027</td><td>Top-50 pharma R&amp;D · 3 strategic CRO partners</td><td>$10M</td></tr>
+<tr><td><strong style="color:#2e74b5">Phase 2 — Expansion</strong></td><td>Q3 2027 → Q4 2027</td><td>Diagnostics + pre-clinical CROs · first OEM</td><td>$30M</td></tr>
+<tr><td><strong style="color:#1f4e78">Phase 3 — Scale</strong></td><td>2028</td><td>International (EU / JP) · enterprise OEM · clinical-trial enrichment</td><td>$80M</td></tr>
+<tr><td><strong style="color:#cc785c">Phase 4 — Platform Maturity</strong></td><td>2029–2030</td><td>Full multi-product, multi-region · M&amp;A optionality</td><td><strong>$200M+</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- SLIDE 25 — VALIDATION PORTFOLIO -->
+<div class="slide" id="s24">
+<h1 class="sm a1">External <span>Validation Portfolio</span></h1>
+<p class="sub a2">$1.465M · 11 PIs · 11 institutions · ~3,300 validation units · 5 modalities · in flight today.</p>
+<table class="a3" style="margin-top:14px;max-width:1240px;font-size:.7rem">
+<thead><tr><th>Tranche</th><th>Amount</th><th>Modality</th><th>Collaborators</th></tr></thead>
+<tbody>
+<tr><td><strong style="color:#9dc3e6">Tranche 1 (Mar 30)</strong></td><td>$400K</td><td>NGS / transcriptomic on 800 samples (urine + tissue + serum)</td><td>Imig (UAMS) · Krolewski (Joslin / Harvard) · Alachkar (USC)</td></tr>
+<tr><td><strong style="color:#5b9bd5">Tranche 2-A (Apr 8)</strong></td><td>$240K</td><td>Structural crystallography + 100-rat in-vivo IVC stasis (AYA1809002 aptamer)</td><td>Di Cera (Saint Louis Univ) · Wolberg (UNC Chapel Hill)</td></tr>
+<tr><td><strong style="color:#2e74b5">Tranche 2-B (Apr 8)</strong></td><td>$300K</td><td>1,200 human cell-model platform validation</td><td>Levi (Georgetown) · Lipner (Weill Cornell) · Raghavan (CU Anschutz)</td></tr>
+<tr><td><strong style="color:#cc785c">Tranche 3 — Extension (Apr 20)</strong></td><td>$525K</td><td>1,200 clinical specimens (600 plasma + 600 tissue)</td><td>Kirkwood (UPMC Hillman) · Niazi (OSU AI4Path) · Fukuoka (Nagasaki / Kameda)</td></tr>
+<tr style="background:rgba(204,120,92,.08)"><td><strong style="color:#cc785c">TOTAL</strong></td><td><strong>$1,465,000</strong></td><td><strong>5 modalities · ~3,300 units</strong></td><td><strong>11 PIs · 11 institutions</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- SLIDE 26 — TEAM -->
+<div class="slide" id="s25">
+<h1 class="sm a1">Team &amp; <span>Advisors</span></h1>
+<p class="sub a2">10-person founding team · scientific advisory board formalizing post-Series A.</p>
+<div class="team-grid a3">
+<div class="tm" style="border-left-color:#cc785c"><div class="tm-name">Dr. Mohamad Ammar Ayass, MD, FCCP</div><div class="tm-role">Founder &amp; CEO</div><div class="tm-bg">Internal medicine + critical care · founder Ayass Bioscience · BiRAGAS architect from inception.</div></div>
+<div class="tm"><div class="tm-name">Dr. Lina Abi Mosleh, PhD</div><div class="tm-role">VP &amp; Principal Scientist</div><div class="tm-bg">Cell biologist · UT Southwestern (Brown / Goldstein lab) · external collaborations &amp; translational.</div></div>
+<div class="tm"><div class="tm-name">Dr. Natalya Griko, PhD</div><div class="tm-role">Senior Scientist</div><div class="tm-bg">RNA analytics · cell biology · clinical lab leadership.</div></div>
+<div class="tm"><div class="tm-name">Dr. Victor Pashkov, PhD</div><div class="tm-role">Research Scientist</div><div class="tm-bg">Cellular pharmacology · flow cytometry · assay development.</div></div>
+<div class="tm"><div class="tm-name">Dr. Naila Zaman, PhD</div><div class="tm-role">Senior Scientist · Bioinformatics</div><div class="tm-bg">Multi-omics integration · biomarker discovery pipelines.</div></div>
+<div class="tm"><div class="tm-name">Dr. Ghulam Abbas, PhD</div><div class="tm-role">Senior Scientist · Bioinformatics</div><div class="tm-bg">Multi-omics integration · biomarker discovery pipelines.</div></div>
+<div class="tm"><div class="tm-name">Zarlish Attique, MS</div><div class="tm-role">Senior Scientist · Bioinformatics</div><div class="tm-bg">Total RNA pipeline · BiRAGAS multi-omics integration.</div></div>
+<div class="tm"><div class="tm-name">Kevin Zhu, MS</div><div class="tm-role">Senior Scientist · Bioinformatics</div><div class="tm-bg">Multi-omics integration · biomarker discovery pipelines.</div></div>
+<div class="tm"><div class="tm-name">Muhammad Shahbaz, MCS</div><div class="tm-role">Software Engineer</div><div class="tm-bg">Dual-mode portal · agent UI · FinOps dashboards · front-end + back-end + API.</div></div>
+<div class="tm"><div class="tm-name">Dr. Rahul Waghulde, PhD</div><div class="tm-role">AI Engineer</div><div class="tm-bg">Layer 1 orchestration · 16 LangGraph agents · Meta Planner / Runner · 4-pass writing engine.</div></div>
+</div>
+</div>
+
+<!-- SLIDE 27 — TRACTION & MILESTONES -->
+<div class="slide" id="s26">
+<h1 class="sm a1">Traction &amp; <span>12-Month Milestones</span></h1>
+<p class="sub a2">Immediately post-Series A close.</p>
+<table class="a3" style="margin-top:14px;max-width:1240px;font-size:.74rem">
+<thead><tr><th>Milestone</th><th>Target</th><th>Success Metric</th></tr></thead>
+<tbody>
+<tr><td>First 5 paid enterprise customers</td><td>Q3 2026</td><td>$1.5M ARR signed</td></tr>
+<tr><td>VP Sales + VP Engineering hired</td><td>Q3 2026</td><td>Sales team begins ramp</td></tr>
+<tr><td>Chief Medical Officer / Regulatory hired</td><td>Q4 2026</td><td>FDA pre-sub strategy active</td></tr>
+<tr><td>First strategic OEM partnership</td><td>Q4 2026</td><td>Anthropic / NVIDIA / pharma top-20</td></tr>
+<tr><td>20 enterprise customers</td><td>Q1 2027</td><td>$10M ARR · qtr revenue $2.5M</td></tr>
+<tr><td>FDA pre-submission filed (PSI)</td><td>Q1 2027</td><td>Type B meeting scheduled</td></tr>
+<tr><td>First IND-enabling causal-target package delivered</td><td>Q2 2027</td><td>External pharma sign-off</td></tr>
+<tr><td>6+ peer-reviewed publications</td><td>Q2 2027</td><td>1+ Nature / Cell-tier</td></tr>
+<tr><td>50 customers · $30M ARR</td><td>Q4 2027</td><td>Gross margin &gt; 70%</td></tr>
+<tr><td>Series B prep complete</td><td>Q4 2028</td><td>$400–600M pre-money</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- SLIDE 28 — FINANCIAL PROJECTIONS -->
+<div class="slide" id="s27">
+<h1 class="sm a1">5-Year <span>Financial Projections</span></h1>
+<p class="sub a2">$1.5M Y1 → $200M ARR Y5 · 73% Y5 gross margin · EBITDA breakeven Y4.</p>
+<img class="chart-img a3" src="charts/03_pl_trajectory.png" alt="P&L Trajectory" style="max-height:55vh">
+<table class="a4" style="margin-top:8px;max-width:1240px;font-size:.66rem">
+<thead><tr><th>Line Item ($USD K)</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr></thead>
+<tbody>
+<tr><td><strong>Revenue</strong></td><td>1,500</td><td>10,000</td><td>30,000</td><td>80,000</td><td><strong style="color:#81c784">200,000</strong></td></tr>
+<tr><td>Gross Profit</td><td>975</td><td>6,500</td><td>20,700</td><td>57,600</td><td>146,000</td></tr>
+<tr><td>Gross Margin</td><td>65%</td><td>65%</td><td>69%</td><td>72%</td><td><strong style="color:#81c784">73%</strong></td></tr>
+<tr><td>EBITDA</td><td>(7,525)</td><td>(11,000)</td><td>(9,300)</td><td><strong style="color:#81c784">4,100</strong></td><td><strong style="color:#81c784">48,000</strong></td></tr>
+<tr><td>Customers</td><td>5</td><td>20</td><td>50</td><td>100</td><td><strong>200</strong></td></tr>
+<tr><td>Headcount</td><td>25</td><td>45</td><td>75</td><td>120</td><td><strong>180</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- SLIDE 29 — USE OF FUNDS -->
+<div class="slide" id="s28">
+<h1 class="sm a1">Use of Funds — <span>$20M Series A</span></h1>
+<p class="sub a2">External wet-lab validation is the dominant category at 35% — strongly signaling external scientific credibility as the deployment priority.</p>
+<img class="chart-img a3" src="charts/04_use_of_funds.png" alt="Use of Funds" style="max-height:55vh">
+<table class="a4" style="margin-top:8px;max-width:980px;font-size:.74rem">
+<thead><tr><th>Category</th><th>Amount</th><th>%</th></tr></thead>
+<tbody>
+<tr><td>Engineering &amp; AI Infrastructure</td><td>$3.0M</td><td>15%</td></tr>
+<tr><td>Sales, Marketing &amp; Customer Success</td><td>$5.0M</td><td>25%</td></tr>
+<tr><td>Clinical &amp; Regulatory</td><td>$0.4M</td><td>2%</td></tr>
+<tr style="background:rgba(204,120,92,.08)"><td><strong style="color:#cc785c">External Wet-Lab Validation Programs</strong></td><td><strong style="color:#cc785c">$7.0M</strong></td><td><strong style="color:#cc785c">35%</strong></td></tr>
+<tr><td>Strategic Partnerships &amp; Business Development</td><td>$2.6M</td><td>13%</td></tr>
+<tr><td>Working Capital &amp; Reserves</td><td>$2.0M</td><td>10%</td></tr>
+<tr style="background:rgba(100,181,246,.08)"><td><strong>TOTAL</strong></td><td><strong>$20.0M</strong></td><td><strong>100%</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- SLIDE 30 — INVESTOR RETURNS / ACQUIRER UNIVERSE / CONTACT -->
+<div class="slide" id="s29">
+<h1 class="sm a1">Investor Returns · <span>Acquirer Universe</span> · Contact</h1>
+<p class="sub a2">Comparable exits in the $3–8B range · 80 named potential strategic acquirers across 8 categories.</p>
+<div class="cg g3 a3" style="margin-top:14px">
+<div class="c cb"><h3 style="color:#64b5f6;font-size:.78rem">EXIT COMPARABLES</h3><p style="margin-top:5px;font-size:.66rem">Recursion ~$8B · Tempus ~$8B · Schrödinger ~$3B · Insitro ~$2.5B · Foundation Med $5.3B (Roche) · Flatiron $1.9B (Roche).</p></div>
+<div class="c cp"><h3 style="color:#ce93d8;font-size:.78rem">RETURN SCENARIOS @ $20M / $100M PRE</h3><p style="margin-top:5px;font-size:.66rem">Downside (Y6): $1.0B exit · 8.5× · 53% IRR<br>Base (Y5): $3.0B · <strong style="color:#81c784">25.5× · 92% IRR</strong><br>Upside (Y5): $6.0B · 51× · 120% IRR<br>Strategic Acq (Y4): $1.5B · 12.8× · 89% IRR</p></div>
+<div class="c ct"><h3 style="color:#cc785c;font-size:.78rem">ACQUIRER UNIVERSE</h3><p style="margin-top:5px;font-size:.66rem">AI / Cloud — NVIDIA · <strong style="color:#cc785c">Anthropic</strong> · Google · OpenAI · Microsoft · AWS<br>Big Pharma — Roche · Pfizer · BMS · Merck · Novartis · Lilly<br>Asian Bio — <strong style="color:#cc785c">Samsung Bio</strong> · Daiichi · Astellas<br>Tech-Bio — Tempus · Recursion · Schrödinger<br>Genomics — Illumina · 10x · Thermo Fisher · Danaher</p></div>
+</div>
+<div class="contact a4">
+<h2>Dr. Mohamad Ammar Ayass, MD, FCCP</h2>
+<div class="role">Founder &amp; Chief Executive Officer · Ayass Bioscience, LLC</div>
+<div class="hair"></div>
+<div class="contact-row"><span>✉</span><span>mayass@ayassbioscience.com</span></div>
+<div class="contact-row"><span>🌐</span><span>www.ayassbioscience.com</span></div>
+<div class="contact-row"><span>📍</span><span>8501 Wade Boulevard, Building 9 · Frisco, TX 75034</span></div>
+</div>
+<p class="a5 fn" style="margin-top:14px">CONFIDENTIAL — Distribution restricted to qualified investors under NDA. Forward-looking statements are estimates and not guarantees of future performance.</p>
+</div>
+
+<!-- CONTROLS -->
+<button class="audio-btn" id="audioBtn" onclick="toggleAudio()">🔇 Audio Off</button>
+<div class="logo"><span class="logo-dot"></span>AYASS BIOSCIENCE — BiRAGAS · Series A</div>
+<div class="slide-num" id="slideNum">1 / 30</div>
+<button class="nav-btn left" onclick="prev()">◀</button>
+<button class="nav-btn right" onclick="next()">▶</button>
+<div class="controls" id="dots"></div>
+
+<script>
+let current=0;const total=30;
+const slides=document.querySelectorAll('.slide');
+const dotsEl=document.getElementById('dots');
+let audioEnabled=false;let currentAudio=null;
+for(let i=0;i<total;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dotsEl.appendChild(d);}
+function toggleAudio(){
+  audioEnabled=!audioEnabled;
+  const btn=document.getElementById('audioBtn');
+  if(audioEnabled){btn.classList.add('active');btn.innerHTML='🔊 Audio On';playAudioForSlide(current);}
+  else{btn.classList.remove('active');btn.innerHTML='🔇 Audio Off';if(currentAudio){currentAudio.pause();currentAudio.currentTime=0}}
+}
+function playAudioForSlide(n){
+  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0}
+  if(!audioEnabled)return;
+  currentAudio=new Audio(`slide_${n+1}.mp3`);
+  currentAudio.play().catch(e=>console.log('Audio blocked:',e));
+}
+function goTo(n){
+  if(n===current)return;
+  slides[current].classList.remove('active');slides[current].classList.add('prev');
+  current=n;
+  slides.forEach((s,i)=>{if(i!==current){s.classList.remove('active');s.classList.remove('prev')}});
+  slides[current].classList.add('active');
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===current));
+  document.getElementById('slideNum').textContent=(current+1)+' / '+total;
+  playAudioForSlide(current);
+}
+function next(){goTo((current+1)%total)}
+function prev(){goTo((current-1+total)%total)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}
+  if(e.key==='ArrowLeft')prev();
+  if(e.key==='Home')goTo(0);
+  if(e.key==='End')goTo(total-1);
+  if(e.key==='m'||e.key==='M')toggleAudio();
+});
+</script>
+</body>
+</html>
